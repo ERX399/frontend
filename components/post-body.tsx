@@ -18,7 +18,7 @@ export function PostBody({ slug, domain }: { slug: string; domain?: string }) {
   const [error, setError] = useState('');
   const reloadBlocked = useAutoReload(Boolean(error), 'post-md');
 
-  const baseDomain = domain || 'https://raw-posts.520pro.top';
+  const baseDomain = domain || 'https://blog-data.520pro.top';
 
   // 线上 dist/posts/*.md 可能是未重写的旧产物，正文里图片仍是相对 /img/ 路径，
   // 会解析到主站 520pro.top/img/ 导致 404。统一在渲染前把相对 /img/ 重写到数据源

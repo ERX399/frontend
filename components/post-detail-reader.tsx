@@ -13,7 +13,7 @@ import { RandomCoverImg } from '@/components/random-cover';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
 import { getPostPageviews, loadPageviews } from '@/lib/pageviews';
 
-const POSTS_DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://raw-posts.520pro.top';
+const POSTS_DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://blog-data.520pro.top';
 /** 文章 markdown 源文件所在的开源仓库 */
 const POSTS_REPO = 'https://github.com/ERX399/blog-data';
 

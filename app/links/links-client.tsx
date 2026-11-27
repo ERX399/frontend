@@ -28,7 +28,7 @@ interface Sponsor {
   amount: string;
 }
 
-const API = import.meta.env.VITE_FRIENDS_DOMAIN || 'https://raw-f.520pro.top';
+const API = import.meta.env.VITE_FRIENDS_DOMAIN || 'https://friends-data.520pro.top';
 
 const FRIENDS_REPO = 'https://github.com/ERX399/friends-data';
 

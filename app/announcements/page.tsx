@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/icon';
 import { renderMarkdown } from '@/lib/render-markdown';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
 
-const DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://raw-posts.520pro.top';
+const DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://blog-data.520pro.top';
 
 interface Announcement {
   slug: string;
