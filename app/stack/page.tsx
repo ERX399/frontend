@@ -8,7 +8,7 @@ import { getPostPageviews, loadPageviews } from '@/lib/pageviews';
 /** 浏览量：与文章详情页同源（u.520 按路径统计），本页路径是 /stack */
 function StackPageviews({ slug }: { slug: string }) {
   const [views, setViews] = useState<number | null>(null);
-  useEffect(() => loadPageviews(() => getPostPageviews(slug), setViews), [slug]);
+  useEffect(() => loadPageviews(() => getPostPageviews(slug), setViews, slug), [slug]);
   return (
     <span className="inline-flex items-center gap-1">
       <Icon icon="lucide:eye" className="size-3" />

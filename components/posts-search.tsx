@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/icon';
 import { Skeleton } from '@/components/ui/skeleton';
 import { coverThumb } from '@/lib/cover-thumb';
 import { RandomCoverImg, isRandomCover } from '@/components/random-cover';
-import { getPostPageviews } from '@/lib/pageviews';
+import { getPostPageviews, readCachedPageviews } from '@/lib/pageviews';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
 
 const DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://blog-data.520pro.top';
@@ -55,9 +55,11 @@ function extractPosts(json: unknown): PostEntry[] {
 }
 
 function PostViews({ slug }: { slug: string }) {
-  const [views, setViews] = useState<number | null>(null);
+  const [views, setViews] = useState<number | null>(() => readCachedPageviews(slug));
   useEffect(() => {
     let cancelled = false;
+    const cached = readCachedPageviews(slug);
+    if (cached !== null) setViews(cached);
     getPostPageviews(slug).then((n) => {
       if (!cancelled && typeof n === 'number') setViews(n);
     }).catch(() => {});

@@ -46,7 +46,7 @@ function readEmbeddedMeta(slug: string): PostMeta | null {
 
 function PostPageviews({ slug }: { slug: string }) {
   const [views, setViews] = useState<number | null>(null);
-  useEffect(() => loadPageviews(() => getPostPageviews(slug), setViews), [slug]);
+  useEffect(() => loadPageviews(() => getPostPageviews(slug), setViews, slug), [slug]);
   return (
     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
       <Icon icon="lucide:eye" className="size-3" />
