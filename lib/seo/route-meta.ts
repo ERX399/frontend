@@ -14,7 +14,6 @@ export const SITE_URL = 'https://blog.520pro.top';
 export const SITE_TITLE = '《夏之》官方网站';
 export const SITE_DESCRIPTION =
   '夏之的个人网站 —— 包含技术博客、实用在线工具等，记录分享技术与生活。';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/files/img/official.png`;
 
 export interface RouteMeta {
   /** 页面标题（不含站名后缀）；空串表示直接使用 SITE_TITLE */

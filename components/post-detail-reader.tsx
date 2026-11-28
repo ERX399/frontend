@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { Icon } from '@/components/ui/icon';
 import { PostBody } from '@/components/post-body';
 import { Giscus } from '@/components/giscus';
@@ -13,6 +13,7 @@ import { RandomCoverImg } from '@/components/random-cover';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
 import { getPostPageviews, loadPageviews } from '@/lib/pageviews';
 import { fetchJsonCached } from '@/lib/content-cache';
+import { BackToList } from '@/components/back-to-list';
 
 const POSTS_DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://blog-data.520pro.top';
 /** 文章 markdown 源文件所在的开源仓库 */
@@ -60,6 +61,7 @@ function PostPageviews({ slug }: { slug: string }) {
 }
 
 export function PostDetailReader({ slug }: { slug: string }) {
+  const location = useLocation();
   // 预渲染直开时同步读到内嵌 meta → 首帧就渲染正文（不显示骨架）；
   // 客户端换篇（slug 变）时这里拿不到新 slug 的内嵌数据，走 useEffect fetch。
   const [meta, setMeta] = useState<PostMeta | null>(() => readEmbeddedMeta(slug));
@@ -114,10 +116,8 @@ export function PostDetailReader({ slug }: { slug: string }) {
               headline: found.title,
               description: found.description || undefined,
               datePublished: found.published || undefined,
-              // 富媒体文章卡要求有图：无封面时退回站点默认分享图
-              image: found.image
-                ? new URL(found.image, SITE_URL).toString()
-                : `${SITE_URL}/files/img/official.png`,
+              // 没有封面就不写 image：指向不存在的占位图会被富媒体结果判为无效
+              image: found.image ? new URL(found.image, SITE_URL).toString() : undefined,
               keywords: found.tags.length ? found.tags.join(',') : undefined,
               inLanguage: 'zh-CN',
               author: { '@type': 'Person', name: '夏之', url: SITE_URL },
@@ -212,13 +212,11 @@ export function PostDetailReader({ slug }: { slug: string }) {
         </aside>
 
         <article className="flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0">
-          <Link
+          <BackToList
             to="/posts"
+            label="返回博客列表"
             className="inline-flex h-9 items-center gap-1.5 px-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/15 mb-4 transition-colors"
-          >
-            <Icon icon="lucide:arrow-left" className="size-4" />
-            返回博客列表
-          </Link>
+          />
 
           <div className="border border-border bg-card p-4 sm:p-6 mb-4">
           <header className="mb-8 pb-6 border-b border-border">
@@ -302,7 +300,7 @@ export function PostDetailReader({ slug }: { slug: string }) {
               <nav className="mt-8 pt-6 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div>
                   {neighbors.prev && (
-                    <Link to={`/posts/${neighbors.prev.slug}`} className="group flex flex-col gap-1">
+                    <Link to={`/posts/${neighbors.prev.slug}`} state={location.state} className="group flex flex-col gap-1">
                       <span className="text-xs text-muted-foreground">← 上一篇</span>
                       <span className="font-medium truncate group-hover:underline">{neighbors.prev.title}</span>
                     </Link>
@@ -310,7 +308,7 @@ export function PostDetailReader({ slug }: { slug: string }) {
                 </div>
                 <div className="sm:text-right">
                   {neighbors.next && (
-                    <Link to={`/posts/${neighbors.next.slug}`} className="group flex flex-col gap-1 sm:items-end">
+                    <Link to={`/posts/${neighbors.next.slug}`} state={location.state} className="group flex flex-col gap-1 sm:items-end">
                       <span className="text-xs text-muted-foreground">下一篇 →</span>
                       <span className="font-medium truncate group-hover:underline max-w-full">{neighbors.next.title}</span>
                     </Link>

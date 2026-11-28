@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/icon';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -7,6 +7,7 @@ import { RandomCoverImg, isRandomCover } from '@/components/random-cover';
 import { getPostPageviews, readCachedPageviews } from '@/lib/pageviews';
 import { fetchJsonCached } from '@/lib/content-cache';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
+import type { ListOriginState } from '@/components/back-to-list';
 
 const DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://blog-data.520pro.top';
 
@@ -101,7 +102,14 @@ function pageWindow(current: number, count: number): (number | '…')[] {
 }
 
 export function PostsSearch() {
-  const [query, setQuery] = useState('');
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // 从详情页返回时优先用点卡片时记下的现场；整页刷新或外部进入时读 URL
+  const origin = (location.state as ListOriginState | null)?.listSearch || location.search;
+  const originParams = new URLSearchParams(origin.replace(/^\?/, ''));
+  const pageParam = Number(originParams.get('page') ?? 0);
+  const initialPage = Number.isInteger(pageParam) && pageParam >= 0 ? pageParam : 0;
+  const [query, setQuery] = useState(originParams.get('q') ?? '');
   const inputRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -110,7 +118,8 @@ export function PostsSearch() {
   // 分页态：按需缓存每一页；元信息来自 posts-0.json / posts.json 索引
   const [pageCache, setPageCache] = useState<Map<number, PostEntry[]>>(new Map());
   const [pageCount, setPageCount] = useState(1);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [pageCountReady, setPageCountReady] = useState(false);
+  const [currentPage, setCurrentPage] = useState(initialPage);
   const [pageLoading, setPageLoading] = useState(false);
 
   // 搜索用的全量索引：首次搜索时懒加载（分页模式下 posts-0 只含 30 篇）
@@ -121,6 +130,7 @@ export function PostsSearch() {
   const fetchPage = useCallback(async (n: number): Promise<PostEntry[]> => {
     const { data } = await fetchJsonCached<PagePayload>(`${DOMAIN}/posts-${n}.json`);
     setPageCount(data.pageCount);
+    setPageCountReady(true);
     return data.posts;
   }, []);
 
@@ -144,6 +154,7 @@ export function PostsSearch() {
             const all = sortForDisplay(extractPosts(json));
             setAllPosts(all);
             setPageCount(Math.max(1, Math.ceil(all.length / PER_PAGE)));
+            setPageCountReady(true);
             const cache = new Map<number, PostEntry[]>();
             for (let i = 0; i * PER_PAGE < all.length; i++) {
               cache.set(i, all.slice(i * PER_PAGE, (i + 1) * PER_PAGE));
@@ -160,11 +171,22 @@ export function PostsSearch() {
     return () => { cancelled = true; };
   }, [fetchPage]);
 
+  const syncPageUrl = useCallback(
+    (n: number) => {
+      const next = new URLSearchParams(searchParams);
+      if (n > 0) next.set('page', String(n));
+      else next.delete('page');
+      setSearchParams(next, { replace: true });
+    },
+    [searchParams, setSearchParams],
+  );
+
   const goToPage = useCallback(
     (n: number) => {
       if (n < 0 || n >= pageCount || n === currentPage) return;
       if (pageCache.has(n)) {
         setCurrentPage(n);
+        syncPageUrl(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -173,13 +195,35 @@ export function PostsSearch() {
         .then((posts) => {
           setPageCache((prev) => new Map(prev).set(n, posts));
           setCurrentPage(n);
+          syncPageUrl(n);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         })
         .catch(() => {})
         .finally(() => setPageLoading(false));
     },
-    [pageCount, currentPage, pageCache, fetchPage],
+    [pageCount, currentPage, pageCache, fetchPage, syncPageUrl],
   );
+
+  // 直接打开 /posts?page=2 或从详情页返回时，首屏只拉了第 0 页，
+  // 这里补拉目标页，否则页码对了但列表是空的
+  useEffect(() => {
+    if (initialPage <= 0 || pageCache.has(initialPage)) return;
+    let cancelled = false;
+    fetchPage(initialPage)
+      .then((posts) => {
+        if (!cancelled) setPageCache((prev) => new Map(prev).set(initialPage, posts));
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [initialPage, pageCache, fetchPage]);
+
+  // 直接打开 /posts?page=9 这类越界页码时回到第一页，避免空白列表
+  useEffect(() => {
+    if (pageCountReady && pageCount > 0 && initialPage >= pageCount) {
+      setCurrentPage(0);
+      syncPageUrl(0);
+    }
+  }, [pageCount, pageCountReady, initialPage, syncPageUrl]);
 
   const isSearching = query.trim().length > 0;
 
@@ -248,6 +292,9 @@ export function PostsSearch() {
     return (
       <Link
         to={`/posts/${post.slug}`}
+        state={{
+          listSearch: `?page=${currentPage}${query.trim() ? `&q=${encodeURIComponent(query.trim())}` : ''}`,
+        }}
         draggable={false}
         className="group flex h-full flex-col overflow-hidden border border-border bg-background transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-muted-foreground hover:bg-card hover:shadow-md"
       >

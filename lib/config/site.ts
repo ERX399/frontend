@@ -21,7 +21,6 @@ export const siteConfig = {
     '博客', 'ERX399 Blog', 'ERX399', 'Blog', 'erx399 blog', 'erx399',
   ],
   lang: 'zh_CN',
-  ogImage: '/files/img/official.png',
   author: {
     name: '夏之',
     url: 'https://blog.520pro.top',

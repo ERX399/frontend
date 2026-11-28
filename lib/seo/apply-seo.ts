@@ -8,7 +8,6 @@
 
 import {
   SITE_URL,
-  DEFAULT_OG_IMAGE,
   formatTitle,
   canonicalPath,
   breadcrumbJsonLd,
@@ -50,12 +49,16 @@ function upsertLink(rel: string, href: string) {
   el.href = href;
 }
 
+function removeMeta(attr: 'name' | 'property', key: string) {
+  document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)?.remove();
+}
+
 const JSONLD_ID = 'page-jsonld';
 
 export function applySeo(seo: PageSeo) {
   const fullTitle = formatTitle(seo.title);
   const url = SITE_URL + canonicalPath(seo.path ?? window.location.pathname);
-  const ogImage = seo.ogImage ? new URL(seo.ogImage, SITE_URL).toString() : DEFAULT_OG_IMAGE;
+  const ogImage = seo.ogImage ? new URL(seo.ogImage, SITE_URL).toString() : null;
 
   document.title = fullTitle;
   upsertMeta('name', 'description', seo.description);
@@ -66,10 +69,16 @@ export function applySeo(seo: PageSeo) {
   upsertMeta('property', 'og:description', seo.description);
   upsertMeta('property', 'og:url', url);
   upsertMeta('property', 'og:type', seo.ogType ?? 'website');
-  upsertMeta('property', 'og:image', ogImage);
   upsertMeta('name', 'twitter:title', fullTitle);
   upsertMeta('name', 'twitter:description', seo.description);
-  upsertMeta('name', 'twitter:image', ogImage);
+  // 没有真实封面就不挂占位图：指向不存在的文件，分享卡片会变成空图
+  if (ogImage) {
+    upsertMeta('property', 'og:image', ogImage);
+    upsertMeta('name', 'twitter:image', ogImage);
+  } else {
+    removeMeta('property', 'og:image');
+    removeMeta('name', 'twitter:image');
+  }
 
   // JSON-LD：可索引页自动附加 BreadcrumbList（富媒体面包屑），与页面级数据（如 BlogPosting）合并
   const blocks: Record<string, unknown>[] = [];

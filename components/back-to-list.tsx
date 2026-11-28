@@ -10,16 +10,10 @@ export interface ListOriginState {
 
 /** 哪些查询参数算「一屏筛选结果」—— 只有它们出现时才值得把用户送回去 */
 const QUERY_KEYS = ['q', 'search'];
-const PAGE_KEYS = ['page'];
 
-function describe(search: string, fallback: string, pageBase: 0 | 1): string {
+function describe(search: string, fallback: string): string {
   const p = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
-  if (QUERY_KEYS.some((k) => p.get(k))) return '返回搜索结果';
-  for (const k of PAGE_KEYS) {
-    const n = Number(p.get(k));
-    if (Number.isFinite(n) && n > pageBase) return `返回第 ${n + (pageBase === 0 ? 1 : 0)} 页`;
-  }
-  return fallback;
+  return QUERY_KEYS.some((k) => p.get(k)) ? '返回搜索结果' : fallback;
 }
 
 /**
@@ -35,15 +29,12 @@ function describe(search: string, fallback: string, pageBase: 0 | 1): string {
 export function BackToList({
   to,
   label,
-  pageBase = 1,
   className,
 }: {
   /** 列表页路径，如 `/posts`、`/forum` */
   to: string;
   /** 没有筛选现场时的文案，如「返回博客列表」 */
   label: string;
-  /** 列表页 page 参数是 0 基还是 1 基（/posts 是 0 基，/forum 是 1 基） */
-  pageBase?: 0 | 1;
   className?: string;
 }) {
   const location = useLocation();
@@ -76,7 +67,7 @@ export function BackToList({
       }
     >
       <Icon icon="lucide:arrow-left" className="size-4" />
-      {describe(search, label, pageBase)}
+      {describe(search, label)}
     </Link>
   );
 }
