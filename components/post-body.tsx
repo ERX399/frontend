@@ -7,6 +7,7 @@ import { MermaidContent } from '@/components/mermaid-renderer';
 import { Skeleton } from '@/components/ui/skeleton';
 import { readEmbeddedPostData } from '@/lib/embedded-post-data';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
+import { fetchTextCached } from '@/lib/content-cache';
 
 export function PostBody({ slug, domain }: { slug: string; domain?: string }) {
   // 预渲染页直开时同步读内嵌 markdown（base64，已剥离 frontmatter，见
@@ -16,6 +17,7 @@ export function PostBody({ slug, domain }: { slug: string; domain?: string }) {
   const [markdown, setMarkdown] = useState<string | null>(() => readEmbeddedPostData('post-md'));
   const [loading, setLoading] = useState(() => !markdown);
   const [error, setError] = useState('');
+  const [stale, setStale] = useState(false);
   const reloadBlocked = useAutoReload(Boolean(error), 'post-md');
 
   const baseDomain = domain || 'https://blog-data.520pro.top';
@@ -38,16 +40,13 @@ export function PostBody({ slug, domain }: { slug: string; domain?: string }) {
     setLoading(true);
     setError('');
 
-    fetch(`${baseDomain}/posts/${slug}.md`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.text();
-      })
-      .then((text) => {
+    fetchTextCached(`${baseDomain}/posts/${slug}.md`)
+      .then(({ text, stale: fromCache }) => {
         if (!cancelled) {
           // Strip frontmatter
           const body = text.replace(/^---[\s\S]*?---\n?/, '');
           setMarkdown(body);
+          setStale(fromCache);
           setLoading(false);
         }
       })
@@ -101,9 +100,16 @@ export function PostBody({ slug, domain }: { slug: string; domain?: string }) {
   }
 
   return (
-    <MermaidContent
-      html={html}
-      className="prose prose-zinc dark:prose-invert max-w-none prose-pre:bg-[#1e1e2e] prose-code:before:content-none prose-code:after:content-none prose-img:rounded-xl prose-headings:scroll-mt-20"
-    />
+    <>
+      {stale && (
+        <p className="mb-4 border-l-2 border-border pl-3 text-xs text-muted-foreground">
+          数据源暂时连不上，下面是本地缓存的副本，刷新后会自动换回最新版本
+        </p>
+      )}
+      <MermaidContent
+        html={html}
+        className="prose prose-zinc dark:prose-invert max-w-none prose-pre:bg-[#1e1e2e] prose-code:before:content-none prose-code:after:content-none prose-img:rounded-xl prose-headings:scroll-mt-20"
+      />
+    </>
   );
 }

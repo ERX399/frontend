@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { coverThumb } from '@/lib/cover-thumb';
 import { RandomCoverImg, isRandomCover } from '@/components/random-cover';
 import { getPostPageviews, readCachedPageviews } from '@/lib/pageviews';
+import { fetchJsonCached } from '@/lib/content-cache';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
 
 const DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://blog-data.520pro.top';
@@ -118,9 +119,7 @@ export function PostsSearch() {
   const legacyRef = useRef(false);
 
   const fetchPage = useCallback(async (n: number): Promise<PostEntry[]> => {
-    const res = await fetch(`${DOMAIN}/posts-${n}.json`);
-    if (!res.ok) throw new Error(`page ${n} HTTP ${res.status}`);
-    const data = (await res.json()) as PagePayload;
+    const { data } = await fetchJsonCached<PagePayload>(`${DOMAIN}/posts-${n}.json`);
     setPageCount(data.pageCount);
     return data.posts;
   }, []);
@@ -138,12 +137,8 @@ export function PostsSearch() {
       })
       .catch(() => {
         // 回退：老后端没有分页文件，一次性取全量并客户端分页
-        fetch(`${DOMAIN}/posts.json`)
-          .then((r) => {
-            if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            return r.json();
-          })
-          .then((json) => {
+        fetchJsonCached<unknown>(`${DOMAIN}/posts.json`)
+          .then(({ data: json }) => {
             if (cancelled) return;
             legacyRef.current = true;
             const all = sortForDisplay(extractPosts(json));
@@ -191,9 +186,8 @@ export function PostsSearch() {
   // 首次搜索时懒加载全量索引（分页模式）；旧后端已持有全量
   useEffect(() => {
     if (!isSearching || allPosts !== null || legacyRef.current) return;
-    fetch(`${DOMAIN}/posts.json`)
-      .then((r) => r.json())
-      .then((json) => setAllPosts(extractPosts(json)))
+    fetchJsonCached<unknown>(`${DOMAIN}/posts.json`)
+      .then(({ data: json }) => setAllPosts(extractPosts(json)))
       .catch(() => setAllPosts([]));
   }, [isSearching, allPosts]);
 

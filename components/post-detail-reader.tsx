@@ -12,6 +12,7 @@ import { readEmbeddedPostData } from '@/lib/embedded-post-data';
 import { RandomCoverImg } from '@/components/random-cover';
 import { LoadErrorPanel, useAutoReload } from '@/components/load-error';
 import { getPostPageviews, loadPageviews } from '@/lib/pageviews';
+import { fetchJsonCached } from '@/lib/content-cache';
 
 const POSTS_DOMAIN = import.meta.env.VITE_POSTS_DOMAIN || 'https://blog-data.520pro.top';
 /** 文章 markdown 源文件所在的开源仓库 */
@@ -84,12 +85,8 @@ export function PostDetailReader({ slug }: { slug: string }) {
     // 补上一篇/下一篇 + SEO；否则显示骨架
     setLoading(meta?.slug !== slug);
     setLoadFailed(false);
-    fetch(`${POSTS_DOMAIN}/posts.json`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
-      .then((json) => {
+    fetchJsonCached<PostMeta[] | { posts?: PostMeta[] }>(`${POSTS_DOMAIN}/posts.json`)
+      .then(({ data: json }) => {
         // 兼容旧「数组」与新「索引对象 { posts }」两种格式
         const data: PostMeta[] = Array.isArray(json) ? json : (json?.posts ?? []);
         const found = data.find((p) => p.slug === slug && !p.draft && !p.hide);
