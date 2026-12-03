@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FileInput } from '@/components/ui/file-input';
 import { Label } from '@/components/ui/label';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
@@ -133,12 +134,11 @@ export default function ConvertPage() {
         <CardContent className="space-y-4 pt-6">
           <div className="space-y-1.5">
             <Label className="text-xs">选择图片</Label>
-            <input
-              type="file"
+            <FileInput
+              label="选择图片"
               multiple
               accept="image/png,image/jpeg,image/webp,image/bmp,image/avif,image/x-icon"
               onChange={handleFile}
-              className="flex h-9 w-full items-center border border-input bg-background px-1.5 text-sm file:mr-3 file:px-3 file:py-1 file:border-0 file:bg-primary file:text-primary-foreground file:text-sm file:cursor-pointer"
             />
           </div>
 

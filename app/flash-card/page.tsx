@@ -5,6 +5,7 @@ import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { Icon } from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FileInput } from '@/components/ui/file-input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { track } from '@/lib/track';
@@ -50,8 +51,6 @@ const RANGE_CLASS =
   'h-2 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-muted accent-primary [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary';
 const SELECT_CLASS =
   'h-9 w-full min-w-0 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring';
-const FILE_CLASS =
-  'flex h-9 w-full min-w-0 items-center border border-input bg-background px-1.5 text-xs file:mr-2 file:cursor-pointer file:border-0 file:bg-primary file:px-2.5 file:py-1 file:text-xs file:text-primary-foreground';
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
@@ -601,16 +600,15 @@ export default function FlashCardPage() {
               <Label htmlFor="flash-file" className="text-xs">
                 上传图片
               </Label>
-              <input
+              <FileInput
                 id="flash-file"
-                type="file"
+                label="选择图片"
                 accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (file) void handleFile(file);
                   e.target.value = '';
                 }}
-                className={FILE_CLASS}
               />
               <p className="text-xs text-muted-foreground">
                 PNG / JPG / WebP，不超过 20MB，最长边自动缩到 {MAX_PREVIEW_EDGE}px

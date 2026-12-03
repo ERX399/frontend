@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FileInput } from '@/components/ui/file-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -823,12 +824,11 @@ export default function ColorPickerPage() {
               <Label htmlFor="color-image" className="text-xs">
                 从图片取色
               </Label>
-              <input
+              <FileInput
                 id="color-image"
-                type="file"
+                label="选择图片"
                 accept="image/*"
                 onChange={handleImageFile}
-                className="flex h-9 w-full items-center border border-input bg-background px-1.5 text-sm file:mr-3 file:px-3 file:py-1 file:border-0 file:bg-primary file:text-primary-foreground file:text-sm file:cursor-pointer"
               />
             </div>
             {imageSrc && (

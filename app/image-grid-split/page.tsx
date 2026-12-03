@@ -5,6 +5,7 @@ import JSZip from 'jszip';
 import { Icon } from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FileInput } from '@/components/ui/file-input';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -288,12 +289,11 @@ export default function ImageGridSplitPage() {
               <Label htmlFor="split-file" className="text-xs">
                 选择图片
               </Label>
-              <input
+              <FileInput
                 id="split-file"
-                type="file"
+                label="选择图片"
                 accept="image/*"
                 onChange={handleFile}
-                className="flex h-9 w-full items-center border border-input bg-background px-1.5 text-sm file:mr-3 file:cursor-pointer file:border-0 file:bg-primary file:px-3 file:py-1 file:text-sm file:text-primary-foreground"
               />
             </div>
             <Button variant="outline" size="icon-lg" onClick={resetAll} aria-label="清空图片">

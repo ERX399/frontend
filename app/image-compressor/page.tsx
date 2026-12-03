@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FileInput } from '@/components/ui/file-input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { track } from '@/lib/track';
@@ -515,14 +516,13 @@ export default function ImageCompressorPage() {
             <Label htmlFor="compressor-files" className="text-xs">
               选择图片（可多选）
             </Label>
-            <input
+            <FileInput
               id="compressor-files"
-              type="file"
+              label="选择图片"
               multiple
               accept="image/*"
               disabled={running}
               onChange={handleFiles}
-              className="flex h-9 w-full items-center border border-input bg-background px-1.5 text-sm file:mr-3 file:px-3 file:py-1 file:border-0 file:bg-primary file:text-primary-foreground file:text-sm file:cursor-pointer disabled:opacity-50"
             />
             <p className="text-[11px] text-muted-foreground">
               最多 50 张，单张不超过 50MB，超大图会自动降采样

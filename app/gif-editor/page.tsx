@@ -7,6 +7,7 @@ import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { Icon } from '@/components/ui/icon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FileInput } from '@/components/ui/file-input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { track } from '@/lib/track';
@@ -61,8 +62,6 @@ const RANGE_CLASS =
   'h-2 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-muted accent-primary [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary';
 const SELECT_CLASS =
   'h-9 w-full min-w-0 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring';
-const FILE_CLASS =
-  'flex h-9 w-full min-w-0 items-center border border-input bg-background px-1.5 text-xs file:mr-2 file:cursor-pointer file:border-0 file:bg-primary file:px-2.5 file:py-1 file:text-xs file:text-primary-foreground';
 
 let uidSeed = 0;
 const uid = () => `f${Date.now().toString(36)}${(uidSeed++).toString(36)}`;
@@ -1150,16 +1149,15 @@ export default function GifEditorPage() {
                 <Label htmlFor="seq-files" className="text-xs">
                   添加图片
                 </Label>
-                <input
+                <FileInput
                   id="seq-files"
-                  type="file"
+                  label="添加图片"
                   accept="image/*"
                   multiple
                   onChange={(e) => {
                     if (e.target.files) void addImages(e.target.files);
                     e.target.value = '';
                   }}
-                  className={FILE_CLASS}
                 />
                 <p className="text-xs text-muted-foreground">
                   已添加 {imgFrames.length} / {MAX_IMAGES} 张，单张不超过 50MB
@@ -1331,16 +1329,15 @@ export default function GifEditorPage() {
                 <Label htmlFor="video-file" className="text-xs">
                   选择视频
                 </Label>
-                <input
+                <FileInput
                   id="video-file"
-                  type="file"
+                  label="选择视频"
                   accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     if (file) void handleVideoFile(file);
                     e.target.value = '';
                   }}
-                  className={FILE_CLASS}
                 />
                 <p className="text-xs text-muted-foreground">
                   MP4 / WebM / MOV，不超过 100MB；原始宽度上限 {MAX_OUTPUT_WIDTH}px
@@ -1497,16 +1494,15 @@ export default function GifEditorPage() {
                 <Label htmlFor="gif-file" className="text-xs">
                   选择 GIF
                 </Label>
-                <input
+                <FileInput
                   id="gif-file"
-                  type="file"
+                  label="选择 GIF"
                   accept="image/gif,.gif"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     if (file) void handleGifFile(file);
                     e.target.value = '';
                   }}
-                  className={FILE_CLASS}
                 />
                 <p className="text-xs text-muted-foreground">
                   最多 {MAX_GIF_FRAMES} 帧、总像素不超过 4000 万，文件不超过 50MB；原始宽度上限{' '}
