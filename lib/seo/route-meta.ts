@@ -88,7 +88,8 @@ export const STATIC_ROUTE_META: Record<string, RouteMeta> = {
   },
   '/tools': {
     title: '工具集',
-    description: '夏之网站的在线工具汇总：封面制作、图片水印、格式转换、层级排名，全部浏览器本地处理。',
+    description:
+      '夏之网站的在线工具汇总：图片裁切、压缩、水印、格式转换、九宫格切图、二维码、GIF 编辑、字数统计、JSON 格式化等，全部浏览器本地处理。',
   },
   '/announcements': {
     title: '公告',
@@ -123,7 +124,62 @@ export const STATIC_ROUTE_META: Record<string, RouteMeta> = {
     description:
       '从夯到拉：在线层级排行榜（Tier List）制作工具，上传图片后拖放排名，从最夯到最拉，本地生成可保存为图片。',
   },
-  };
+  '/word-counter': {
+    title: '在线字数统计',
+    description:
+      '在线字数统计工具：实时统计中文字数、英文单词、标点、段落与行数，并估算阅读和口播时长，纯浏览器本地处理。',
+  },
+  '/image-cropper': {
+    title: '在线图片裁切',
+    description:
+      '在线图片裁切工具：自由框选或按 1:1、4:3、16:9 等比例裁剪，支持旋转与圆形头像导出，原图分辨率本地输出。',
+  },
+  '/image-compressor': {
+    title: '在线图片压缩',
+    description:
+      '在线图片压缩工具：批量把图片压缩到 100KB、200KB、500KB 或自定义大小，可调质量、尺寸与输出格式，本地处理不上传。',
+  },
+  '/image-grid-split': {
+    title: '九宫格切图',
+    description:
+      '在线九宫格切图工具：把一张图片切成 2×2、3×3 等多宫格，自定义行列与间距，支持逐张下载或 ZIP 打包。',
+  },
+  '/color-picker': {
+    title: '取色配色',
+    description:
+      '在线取色器与颜色转换工具：HEX、RGB、HSL、OKLCH 互转，上传图片吸管取色并提取主色板、生成配色方案。',
+  },
+  '/qr-code': {
+    title: '二维码生成与识别',
+    description:
+      '在线二维码工具：生成网址、Wi-Fi、文本、邮件等二维码并下载 PNG/SVG，也可上传或粘贴图片识别二维码内容。',
+  },
+  '/flash-card': {
+    title: '流光闪卡',
+    description:
+      '在线流光闪卡制作：给图片加上虹彩流光与星尘特效，导出循环播放的 GIF 动图，全程浏览器本地生成。',
+  },
+  '/gif-editor': {
+    title: 'GIF 编辑器',
+    description:
+      '在线 GIF 编辑器：多张图片合成 GIF、视频转 GIF，支持调整帧延时、尺寸与顺序，也可导入已有 GIF 编辑后重新导出。',
+  },
+  '/json-formatter': {
+    title: 'JSON 格式化',
+    description:
+      '在线 JSON 格式化与校验工具：美化缩进、压缩单行、递归键名排序、字符串转义，并定位语法错误行列。',
+  },
+  '/password-generator': {
+    title: '随机密码与 UUID',
+    description:
+      '在线随机密码生成器：自定义长度与字符集，批量生成高强度密码和 UUID v4，使用浏览器加密随机数本地生成。',
+  },
+  '/timestamp': {
+    title: '时间戳转换',
+    description:
+      '在线 Unix 时间戳转换工具：秒与毫秒自动识别、实时时钟、日期与 ISO 8601 互转，支持批量转换。',
+  },
+};
 
 /** /posts/:slug 在真实文章数据到达前的兜底 meta（客户端随后覆写；Worker 侧查 posts.json 覆写） */
 export const POST_FALLBACK_META: RouteMeta = {
