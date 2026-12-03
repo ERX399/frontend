@@ -140,15 +140,17 @@ export default function ToolsPage() {
             key={tool.href}
             to={tool.href}
             draggable={false}
-            className="group flex h-full flex-col border border-border bg-card p-4 transition-colors duration-200 ease-out hover:bg-muted/30"
+            className="group flex h-full flex-col border border-border bg-card p-2.5 transition-colors duration-200 ease-out hover:bg-muted/30"
           >
-            <div className="flex size-8 items-center justify-center border border-border bg-muted text-foreground">
-              <Icon icon={tool.icon} className="size-4" />
+            <div className="flex items-center gap-1.5">
+              <div className="flex size-6 shrink-0 items-center justify-center border border-border bg-muted text-foreground">
+                <Icon icon={tool.icon} className="size-3" />
+              </div>
+              <p className="truncate text-[11px] font-medium text-muted-foreground">{tool.category}</p>
             </div>
-            <div className="mt-3 flex flex-col gap-1.5">
-              <p className="text-xs font-medium text-muted-foreground">{tool.category}</p>
-              <h2 className="text-base font-medium tracking-tight">{tool.label}</h2>
-              <p className="text-xs leading-relaxed text-muted-foreground">{tool.desc}</p>
+            <div className="mt-1.5 flex flex-col gap-0.5">
+              <h2 className="text-sm font-medium tracking-tight">{tool.label}</h2>
+              <p className="line-clamp-3 text-[11px] leading-tight text-muted-foreground">{tool.desc}</p>
             </div>
           </Link>
         ))}

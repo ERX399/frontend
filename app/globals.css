@@ -209,12 +209,18 @@ input[type="color"]::-moz-color-swatch {
   cursor: zoom-in;
 }
 
-/* 工具集网格：auto-fill 撑满当前宽度，窄屏自动退化成单列。
-   下限 16rem 是密集度旋钮，想更密调小、想更疏调大。 */
+/* 工具集网格：手机固定左右两列，减少单块面积；sm 起按宽度自动铺满。
+   15rem 是桌面密集度旋钮，想更密调小、想更疏调大。 */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .tools-grid {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
 }
 .tools-grid > * {
   min-width: 0;
