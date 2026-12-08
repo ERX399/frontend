@@ -437,7 +437,7 @@ export function PostsSearch() {
               onChange={(e) => setQuery(e.target.value)}
               aria-label="搜索文章"
               placeholder="搜索标题、摘要、标签和正文…"
-              className="h-9 w-full min-w-0 border border-transparent bg-foreground/10 ps-9 pe-10 text-sm transition-[color,box-shadow] duration-200 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+              className="h-9 w-full min-w-0 border border-transparent bg-foreground/10 ps-9 pe-10 text-sm transition-[color,box-shadow] duration-200 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
             />
             {isSearching && (
               <button
