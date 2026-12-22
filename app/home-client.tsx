@@ -250,15 +250,15 @@ export function HomeClient() {
           <h2 className="text-3xl font-bold tracking-tight mb-6">关于我们</h2>
           <p className="text-muted-foreground leading-relaxed text-base mb-4">
             你好，我是<strong className="text-foreground">夏之</strong>，这个站点的创意提供者。
-            我不是程序员——这里的所有代码、功能与设计，都由 <strong className="text-foreground">大语言模型（LLM）</strong>（<InlineIcon icon="ri:claude-fill" className="size-3" /> Claude / <InlineIcon icon="simple-icons:openai" className="size-3" /> ChatGPT / <InlineIcon icon="simple-icons:googlegemini" className="size-3" /> Gemini / <InlineIcon icon="simple-icons:x" className="size-3" /> Grok / <InlineIcon icon="thesvg:zhipu" className="size-3" /> GLM / <InlineIcon icon="simple-icons:minimax" className="size-3" /> MiniMax / <InlineIcon icon="simple-icons:qwen" className="size-3" /> Qwen / <InlineIcon icon="simple-icons:deepseek" className="size-3" /> DeepSeek）完成。
+            我不是程序员——这里的所有代码、功能与设计，都由 <strong className="text-foreground">大语言模型（LLM）</strong>（<InlineIcon icon="simple-icons:openai" className="size-3" /> ChatGPT / <InlineIcon icon="thesvg:zhipu" className="size-3" /> GLM / <InlineIcon icon="simple-icons:deepseek" className="size-3" /> DeepSeek）完成
           </p>
           <p className="text-muted-foreground leading-relaxed text-base mb-4">
             我负责提需求和把关方向，AI 负责写代码和修 bug。从 <CFIcon /> Cloudflare Workers 到前端界面，
-            每一行代码都是 AI 生成的——我只做最轻松的部分：想点子。
+            每一行代码都是 AI 生成的——我只做最轻松的部分：想点子
           </p>
           <p className="text-muted-foreground leading-relaxed text-base">
             这个网站是我的数字花园——<InlineIcon icon="lucide:file-text" /> 技术博客记录探索过程，
-            <InlineIcon icon="lucide:wrench" /> 实用在线工具集是日常开发的副产品，开放给有需要的人使用。
+            <InlineIcon icon="lucide:wrench" /> 实用在线工具集是日常开发的副产品，开放给有需要的人使用
           </p>
         </div>
       </section>
