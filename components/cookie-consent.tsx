@@ -14,6 +14,7 @@ import {
 } from '@/lib/fonts';
 
 type CookieView = 'banner' | 'settings' | null;
+type SettingsOrigin = 'banner' | 'page';
 
 const FONT_OPTIONS: Array<{ value: FontPreference; label: string; desc: string }> = [
   {
@@ -68,6 +69,7 @@ export function CookieConsent() {
     functional: false,
   });
   const [fontPreference, setFontPreference] = useState<FontPreference>('auto');
+  const [settingsOrigin, setSettingsOrigin] = useState<SettingsOrigin>('page');
   const dialogRef = useRef<HTMLDivElement>(null);
 
   // 弹窗打开时把焦点移进弹窗，否则键盘 Tab 会落到遮罩背后的页面元素上
@@ -120,7 +122,8 @@ export function CookieConsent() {
     setView('banner');
   }, []);
 
-  const goToSettings = useCallback(() => {
+  const openSettings = useCallback((origin: SettingsOrigin) => {
+    setSettingsOrigin(origin);
     setView('settings');
   }, []);
 
@@ -128,9 +131,9 @@ export function CookieConsent() {
     setView(null);
   }, []);
 
-  const goBackToBanner = useCallback(() => {
-    setView('banner');
-  }, []);
+  const goBackFromSettings = useCallback(() => {
+    setView(settingsOrigin === 'banner' ? 'banner' : null);
+  }, [settingsOrigin]);
 
   // 焦点循环：Tab 到最后一个可聚焦元素后回到第一个，Shift+Tab 反向同理
   const trapFocus = useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -163,13 +166,13 @@ export function CookieConsent() {
         target.closest('#open_preferences_center')
       ) {
         e.preventDefault();
-        goToSettings();
+        openSettings('page');
       }
     };
 
     document.addEventListener('click', handleClick);
     return () => document.removeEventListener('click', handleClick);
-  }, [goToSettings]);
+  }, [openSettings]);
 
   // Init：只读 localStorage。
   // 以前这里还会读写 ?cookie=banner|settings —— 首次访问必定 replaceState
@@ -270,7 +273,7 @@ export function CookieConsent() {
                     </Button>
                     <Button
                       variant="outline"
-                      onClick={goToSettings}
+                      onClick={() => openSettings('banner')}
                       disabled={!agreed}
                     >
                       <Icon icon="lucide:settings" className="mr-2 h-4 w-4" />
@@ -421,7 +424,7 @@ export function CookieConsent() {
               >
                 保存设置
               </Button>
-              <Button variant="outline" className="w-full max-w-xs" onClick={goBackToBanner}>
+              <Button variant="outline" className="w-full max-w-xs" onClick={goBackFromSettings}>
                 返回
               </Button>
             </div>
