@@ -19,8 +19,8 @@ const FAST_RETRY_MS = [1200, 2800];
 /** umami 写入本站访问通常在一秒内完成，留这个间隔补读一次，把自己的这次访问也算进去 */
 const PAGEVIEW_COMMIT_REREAD_MS = 3000;
 
-/** 常规轮询间隔。边缘缓存本身只有 1 秒粒度，0.5 秒一轮纯属浪费请求 */
-const PAGEVIEW_POLL_MS = 6000;
+/** 常规轮询间隔。边缘缓存本身只有 1 秒粒度，2 秒一轮兼顾及时性和请求量 */
+const PAGEVIEW_POLL_MS = 2000;
 
 const CACHE_PREFIX = 'blog:pv:';
 
