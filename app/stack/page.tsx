@@ -128,10 +128,10 @@ const STYLE: Row[] = [
 ];
 
 const FONTS: Row[] = [
-  { name: '@fontsource-variable/inter', version: '5.3.0', note: '正文无衬线，全站默认' },
-  { name: '@fontsource-variable/geist-mono', version: '5.3.0', note: '等宽，代码块与表格数字' },
-  { name: '@fontsource-variable/lora', version: '5.3.0', note: '衬线，标题与按钮' },
-  { name: '@fontsource-variable/geist', version: '5.3.0', note: '小标题与 Toast 提示' },
+  { name: '@fontsource-variable/inter', version: '5.3.0', note: '正文无衬线，系统缺字体时按需下载' },
+  { name: '@fontsource-variable/geist-mono', version: '5.3.0', note: '等宽，系统缺字体时按需下载' },
+  { name: '@fontsource-variable/lora', version: '5.3.0', note: '衬线，系统缺字体时按需下载' },
+  { name: '@fontsource-variable/geist', version: '5.3.0', note: '小标题与 Toast，系统缺字体时按需下载' },
 ];
 
 const CONTENT: Row[] = [
@@ -203,16 +203,19 @@ export default function StackPage() {
 
           <H2 id="前端--字体">前端 · 字体</H2>
           <P>
-            四个可变字体包，各自绑定一个 CSS 变量，互不重叠。
-            中文字形不在这些包里，靠回退链落到系统字体：正文走 <Mono>PingFang SC</Mono>、
-            <Mono>Microsoft YaHei</Mono>，标题走 <Mono>Songti SC</Mono>、<Mono>SimSun</Mono>。
+            默认优先使用访问者设备的系统字体，运行时检测各类角色是否有可替代的系统字体，
+            缺哪一类才按需下载对应字体包，四套字体都不进首屏。
+            中文字形始终走系统字体：正文走 <Mono>PingFang SC</Mono>、
+            <Mono>Microsoft YaHei</Mono>、<Mono>Noto Sans CJK SC</Mono>，标题走
+            <Mono>Songti SC</Mono>、<Mono>SimSun</Mono>、<Mono>Noto Serif CJK SC</Mono>。
+            访问者也可以在「Cookie 与偏好设置」中切换 自动 / 系统字体 / 网页字体。
           </P>
           <Table head={['依赖', '版本', '作用']} rows={FONTS} />
           <div className="mt-4 border border-border bg-muted/30 p-4 font-mono text-xs leading-relaxed text-muted-foreground">
-            <div>--font-inter-sans&nbsp;&nbsp;Inter Variable → PingFang SC → Microsoft YaHei → sans-serif</div>
-            <div>--font-geist-mono&nbsp;&nbsp;Geist Mono Variable → monospace</div>
-            <div>--font-heading&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lora Variable → Songti SC → SimSun → Georgia → serif</div>
-            <div>--font-geist-sans&nbsp;&nbsp;&nbsp;Geist Variable → sans-serif</div>
+            <div>--font-inter-sans&nbsp;&nbsp;系统无衬线 → 缺失时 Inter Variable → 中文字体</div>
+            <div>--font-geist-mono&nbsp;&nbsp;系统等宽 → 缺失时 Geist Mono Variable → monospace</div>
+            <div>--font-heading&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统衬线 → 缺失时 Lora Variable → 中文字体</div>
+            <div>--font-geist-sans&nbsp;&nbsp;&nbsp;系统无衬线 → 缺失时 Geist Variable</div>
           </div>
           <FontShowcase />
 

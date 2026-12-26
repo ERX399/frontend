@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useCountdown } from '@/lib/use-countdown';
 import {
   UPDATE_CHECK_INTERVAL_MS,
   UPDATE_CONFIRM_SECONDS,
@@ -22,7 +23,6 @@ import {
 
 export function UpdatePrompt() {
   const [targetBuild, setTargetBuild] = useState<string | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(UPDATE_CONFIRM_SECONDS);
 
   useEffect(() => {
     if (targetBuild) return;
@@ -75,32 +75,33 @@ export function UpdatePrompt() {
     };
   }, [targetBuild]);
 
-  useEffect(() => {
-    if (!targetBuild) return;
-    setSecondsLeft(UPDATE_CONFIRM_SECONDS);
-    const deadline = Date.now() + UPDATE_CONFIRM_SECONDS * 1000;
-    const timer = window.setInterval(() => {
-      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      setSecondsLeft(remaining);
-      if (remaining === 0) {
-        window.clearInterval(timer);
-        reloadToLatest(targetBuild);
-      }
-    }, 100);
-    return () => window.clearInterval(timer);
-  }, [targetBuild]);
-
-  const confirmUpdate = useCallback(() => {
-    if (targetBuild) reloadToLatest(targetBuild);
-  }, [targetBuild]);
-
-  const cancelUpdate = useCallback(() => {
-    if (targetBuild) dismissUpdate(targetBuild);
-    setTargetBuild(null);
-  }, [targetBuild]);
+  if (!targetBuild) return null;
 
   return (
-    <Dialog open={targetBuild !== null}>
+    <UpdatePromptDialog
+      targetBuild={targetBuild}
+      onCancel={() => {
+        dismissUpdate(targetBuild);
+        setTargetBuild(null);
+      }}
+    />
+  );
+}
+
+function UpdatePromptDialog({
+  targetBuild,
+  onCancel,
+}: {
+  targetBuild: string;
+  onCancel: () => void;
+}) {
+  const confirmUpdate = useCallback(() => {
+    reloadToLatest(targetBuild);
+  }, [targetBuild]);
+  const secondsLeft = useCountdown(UPDATE_CONFIRM_SECONDS * 1000, confirmUpdate);
+
+  return (
+    <Dialog open>
       <DialogContent
         showCloseButton={false}
         aria-labelledby="update-prompt-title"
@@ -110,13 +111,15 @@ export function UpdatePrompt() {
           <DialogTitle id="update-prompt-title">发现新版本</DialogTitle>
         </DialogHeader>
         <DialogDescription id="update-prompt-description">
-          站点已发布新版本，页面将在 {secondsLeft} 秒后自动刷新，并保留当前浏览页。
+          站点已发布新版本，页面将自动刷新，并保留当前浏览页。
         </DialogDescription>
         <DialogFooter className="mt-2">
-          <Button variant="outline" onClick={cancelUpdate}>
+          <Button variant="outline" onClick={onCancel}>
             取消
           </Button>
-          <Button onClick={confirmUpdate}>确定</Button>
+          <Button onClick={confirmUpdate} aria-label="确定并立即刷新" className="tabular-nums">
+            {`确定 (${secondsLeft}s)`}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -7,8 +7,23 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { COOKIE_PREFERENCES_LABEL } from '@/lib/constants';
+import {
+  loadFontPreference,
+  saveFontPreference,
+  type FontPreference,
+} from '@/lib/fonts';
 
 type CookieView = 'banner' | 'settings' | null;
+
+const FONT_OPTIONS: Array<{ value: FontPreference; label: string; desc: string }> = [
+  {
+    value: 'auto',
+    label: '自动（推荐）',
+    desc: '优先使用系统字体，检测不到可替代字体时才下载网页字体',
+  },
+  { value: 'system', label: '系统字体', desc: '只使用设备自带字体，不下载任何网页字体' },
+  { value: 'webfont', label: '网页字体', desc: '始终使用本站提供的四套网页字体' },
+];
 
 interface ConsentPreferences {
   necessary: boolean;
@@ -52,6 +67,7 @@ export function CookieConsent() {
     necessary: true,
     functional: false,
   });
+  const [fontPreference, setFontPreference] = useState<FontPreference>('auto');
   const dialogRef = useRef<HTMLDivElement>(null);
 
   // 弹窗打开时把焦点移进弹窗，否则键盘 Tab 会落到遮罩背后的页面元素上
@@ -167,6 +183,12 @@ export function CookieConsent() {
       setPreferences(existing.prefs);
       setAgreed(true);
     }
+    setFontPreference(loadFontPreference());
+  }, []);
+
+  const changeFontPreference = useCallback((next: FontPreference) => {
+    setFontPreference(next);
+    void saveFontPreference(next);
   }, []);
 
   return (
@@ -345,6 +367,39 @@ export function CookieConsent() {
                       <li>Giscus - 评论系统</li>
                     </ul>
                   </div>
+                </div>
+              </div>
+
+              {/* Font */}
+              <div className="space-y-3">
+                <div>
+                  <h3 className="font-semibold">字体</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    默认优先使用你设备上的系统字体，只有检测不到可替代字体时才额外下载网页字体。
+                  </p>
+                </div>
+                <div role="radiogroup" aria-label="字体偏好" className="grid gap-2">
+                  {FONT_OPTIONS.map((option) => (
+                    <label
+                      key={option.value}
+                      className="flex cursor-pointer items-start gap-3 border border-border p-3 transition-colors hover:bg-accent/40 has-[:checked]:border-primary"
+                    >
+                      <input
+                        type="radio"
+                        name="font-preference"
+                        value={option.value}
+                        checked={fontPreference === option.value}
+                        onChange={() => changeFontPreference(option.value)}
+                        className="mt-1 size-4 shrink-0 accent-primary"
+                      />
+                      <span className="min-w-0">
+                        <span className="block text-sm font-medium">{option.label}</span>
+                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                          {option.desc}
+                        </span>
+                      </span>
+                    </label>
+                  ))}
                 </div>
               </div>
 

@@ -52,6 +52,7 @@ export default function PrivacyPage() {
       <P><strong>浏览器本地存储：</strong></P>
       <Ul>
         <li><InlineCode>cookie-consent-preferences</InlineCode> — Cookie 同意偏好设置</li>
+        <li><InlineCode>font-preference</InlineCode> — 字体偏好（自动/系统字体/网页字体）</li>
         <li><InlineCode>theme</InlineCode> — 用户主题偏好（亮色/暗色/跟随系统）</li>
       </Ul>
 

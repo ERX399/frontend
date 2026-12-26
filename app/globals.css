@@ -1,7 +1,3 @@
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/lora';
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -21,7 +17,7 @@ html {
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: 'Lora Variable', 'Songti SC', 'SimSun', Georgia, serif;
+  --font-heading: var(--font-heading-family);
   --font-display: var(--font-geist-sans);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -55,10 +51,30 @@ html {
   --radius-4xl: 0px;
 }
 
+:root[data-font-sans="web"] {
+  --font-inter-sans: 'Inter Variable', var(--font-sans-system);
+}
+
+:root[data-font-display="web"] {
+  --font-geist-sans: 'Geist Variable', var(--font-sans-system);
+}
+
+:root[data-font-mono="web"] {
+  --font-geist-mono: 'Geist Mono Variable', var(--font-mono-system);
+}
+
+:root[data-font-heading="web"] {
+  --font-heading-family: 'Lora Variable', var(--font-heading-system);
+}
+
 :root {
-  --font-geist-sans: 'Geist Variable', sans-serif;
-  --font-inter-sans: 'Inter Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-geist-mono: 'Geist Mono Variable', monospace;
+  --font-sans-system: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', 'WenQuanYi Micro Hei', sans-serif;
+  --font-mono-system: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+  --font-heading-system: Georgia, 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  --font-geist-sans: var(--font-sans-system);
+  --font-inter-sans: var(--font-sans-system);
+  --font-geist-mono: var(--font-mono-system);
+  --font-heading-family: var(--font-heading-system);
   --background: oklch(0.205 0 0);
   --foreground: oklch(0.92 0 0);
   --card: oklch(0.24 0 0);
