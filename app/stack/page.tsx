@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Icon } from '@/components/ui/icon';
 import { TableOfContents } from '@/components/table-of-contents';
-import { FontShowcase } from '@/components/stack/font-showcase';
 import { MarkdownShowcase } from '@/components/stack/markdown-showcase';
 import { getPostPageviews, loadPageviews } from '@/lib/pageviews';
 
@@ -128,10 +128,8 @@ const STYLE: Row[] = [
 ];
 
 const FONTS: Row[] = [
-  { name: '@fontsource-variable/inter', version: '5.3.0', note: '正文无衬线，系统缺字体时按需下载' },
-  { name: '@fontsource-variable/geist-mono', version: '5.3.0', note: '等宽，系统缺字体时按需下载' },
-  { name: '@fontsource-variable/lora', version: '5.3.0', note: '衬线，系统缺字体时按需下载' },
-  { name: '@fontsource-variable/geist', version: '5.3.0', note: '小标题与 Toast，系统缺字体时按需下载' },
+  { name: '@fontsource-variable/inter', version: '5.3.0', note: '正文无衬线，系统候选全部未命中时最终回退下载' },
+  { name: '@fontsource-variable/lora', version: '5.3.0', note: '标题衬线，系统候选全部未命中时最终回退下载' },
 ];
 
 const CONTENT: Row[] = [
@@ -203,21 +201,31 @@ export default function StackPage() {
 
           <H2 id="前端--字体">前端 · 字体</H2>
           <P>
-            默认优先使用访问者设备的系统字体，运行时检测各类角色是否有可替代的系统字体，
-            缺哪一类才按需下载对应字体包，四套字体都不进首屏。
-            中文字形始终走系统字体：正文走 <Mono>PingFang SC</Mono>、
-            <Mono>Microsoft YaHei</Mono>、<Mono>Noto Sans CJK SC</Mono>，标题走
-            <Mono>Songti SC</Mono>、<Mono>SimSun</Mono>、<Mono>Noto Serif CJK SC</Mono>。
-            访问者也可以在「Cookie 与偏好设置」中切换 自动 / 系统字体 / 网页字体。
+            优先使用访问者设备自带的系统字体：正文走 <Mono>PingFang SC</Mono>、
+            <Mono>Microsoft YaHei</Mono>、<Mono>Noto Sans CJK SC</Mono> 等无衬线候选，
+            标题走 <Mono>Songti SC</Mono>、<Mono>SimSun</Mono>、<Mono>Noto Serif CJK SC</Mono> 等衬线候选，
+            等宽走 <Mono>SF Mono</Mono>、<Mono>Monaco</Mono>、<Mono>Consolas</Mono> 等等宽候选。
+            每类按候选顺序回退，未命中候选时由浏览器用其他可用字体代替；
+            正文或标题完全检测不到系统候选时，最后才回退下载对应网页字体，等宽与小标题不下载网页字体。
           </P>
           <Table head={['依赖', '版本', '作用']} rows={FONTS} />
           <div className="mt-4 border border-border bg-muted/30 p-4 font-mono text-xs leading-relaxed text-muted-foreground">
-            <div>--font-inter-sans&nbsp;&nbsp;系统无衬线 → 缺失时 Inter Variable → 中文字体</div>
-            <div>--font-geist-mono&nbsp;&nbsp;系统等宽 → 缺失时 Geist Mono Variable → monospace</div>
-            <div>--font-heading&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统衬线 → 缺失时 Lora Variable → 中文字体</div>
-            <div>--font-geist-sans&nbsp;&nbsp;&nbsp;系统无衬线 → 缺失时 Geist Variable</div>
+            <div>--font-inter-sans&nbsp;&nbsp;系统无衬线 → 未命中时由其他字体代替 → 最终回退 Inter Variable</div>
+            <div>--font-heading&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统衬线 → 未命中时由其他字体代替 → 最终回退 Lora Variable</div>
+            <div>--font-geist-mono&nbsp;&nbsp;系统等宽候选栈，不下载网页字体</div>
+            <div>--font-geist-sans&nbsp;&nbsp;&nbsp;系统无衬线候选栈，不下载网页字体</div>
           </div>
-          <FontShowcase />
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-border bg-card p-4">
+            <p className="text-sm text-muted-foreground">
+              两类网页字体、四类系统角色、全部系统候选和当前设备命中情况都在字体展示页里查看。
+            </p>
+            <Link
+              to="/fonts"
+              className="inline-flex items-center justify-center border border-border bg-transparent px-4 py-2 text-sm font-medium transition-colors duration-75 hover:border-foreground hover:bg-foreground hover:text-background"
+            >
+              打开字体展示页
+            </Link>
+          </div>
 
           <H2 id="前端--排版">前端 · 排版</H2>
           <P>

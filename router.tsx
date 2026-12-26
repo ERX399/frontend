@@ -93,6 +93,7 @@ export const router = createBrowserRouter([
           { path: 'privacy', lazy: page(() => import('@/app/privacy/page')) },
           { path: 'agree', lazy: page(() => import('@/app/agree/page')) },
           { path: 'stack', lazy: page(() => import('@/app/stack/page')) },
+          { path: 'fonts', lazy: page(() => import('@/app/fonts/page')) },
           { path: 'tools', lazy: page(() => import('@/app/tools/page')) },
           { path: 'word-counter', lazy: page(() => import('@/app/word-counter/page')) },
           { path: 'image-cropper', lazy: page(() => import('@/app/image-cropper/page')) },

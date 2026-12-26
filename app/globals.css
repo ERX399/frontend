@@ -51,19 +51,11 @@ html {
   --radius-4xl: 0px;
 }
 
-:root[data-font-sans="web"] {
+html:root[data-font-sans="web"] {
   --font-inter-sans: 'Inter Variable', var(--font-sans-system);
 }
 
-:root[data-font-display="web"] {
-  --font-geist-sans: 'Geist Variable', var(--font-sans-system);
-}
-
-:root[data-font-mono="web"] {
-  --font-geist-mono: 'Geist Mono Variable', var(--font-mono-system);
-}
-
-:root[data-font-heading="web"] {
+html:root[data-font-heading="web"] {
   --font-heading-family: 'Lora Variable', var(--font-heading-system);
 }
 

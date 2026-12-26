@@ -1,12 +1,8 @@
 export type FontRole = 'sans' | 'mono' | 'heading' | 'display';
-export type FontPreference = 'auto' | 'system' | 'webfont';
 
-export const FONT_PREFERENCE_KEY = 'font-preference';
-export const DEFAULT_FONT_PREFERENCE: FontPreference = 'auto';
+export const FONT_ROLES: FontRole[] = ['sans', 'mono', 'heading', 'display'];
 
-const FONT_ROLES: FontRole[] = ['sans', 'mono', 'heading', 'display'];
-
-const SYSTEM_CANDIDATES: Record<FontRole, string[]> = {
+export const SYSTEM_FONT_CANDIDATES: Record<FontRole, readonly string[]> = {
   sans: [
     'PingFang SC',
     'Hiragino Sans GB',
@@ -72,15 +68,15 @@ const SYSTEM_CANDIDATES: Record<FontRole, string[]> = {
   ],
 };
 
-const FONT_LOADERS: Record<FontRole, () => Promise<unknown>> = {
+export const WEB_FONT_ROLES: FontRole[] = ['sans', 'heading'];
+
+const FONT_LOADERS: Partial<Record<FontRole, () => Promise<unknown>>> = {
   sans: () => import('@fontsource-variable/inter/index.css'),
-  mono: () => import('@fontsource-variable/geist-mono/index.css'),
   heading: () => import('@fontsource-variable/lora/index.css'),
-  display: () => import('@fontsource-variable/geist/index.css'),
 };
 
 const loadedRoles = new Set<FontRole>();
-const availabilityCache = new Map<FontRole, boolean>();
+const availabilityCache = new Map<string, boolean>();
 let applyToken = 0;
 
 function setRoleAttribute(role: FontRole, enabled: boolean) {
@@ -94,73 +90,58 @@ function setRoleAttribute(role: FontRole, enabled: boolean) {
   else delete root.dataset[attr];
 }
 
-function isFontFamilyAvailable(family: string): boolean {
+export function isFontFamilyAvailable(family: string): boolean {
+  if (typeof document === 'undefined') return false;
+  const cached = availabilityCache.get(family);
+  if (cached !== undefined) return cached;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return true;
   const probe = 'mmmmmmmmmmlliWwQq0123';
+  let available = false;
   for (const base of ['monospace', 'serif', 'sans-serif']) {
     ctx.font = `72px ${base}`;
     const baseWidth = ctx.measureText(probe).width;
     ctx.font = `72px "${family}", ${base}`;
-    if (ctx.measureText(probe).width !== baseWidth) return true;
+    if (ctx.measureText(probe).width !== baseWidth) {
+      available = true;
+      break;
+    }
   }
-  return false;
-}
-
-export function hasSystemSubstitute(role: FontRole): boolean {
-  if (typeof document === 'undefined') return true;
-  const cached = availabilityCache.get(role);
-  if (cached !== undefined) return cached;
-  const available = SYSTEM_CANDIDATES[role].some(isFontFamilyAvailable);
-  availabilityCache.set(role, available);
+  availabilityCache.set(family, available);
   return available;
 }
 
-export function loadFontPreference(): FontPreference {
-  if (typeof localStorage === 'undefined') return DEFAULT_FONT_PREFERENCE;
-  try {
-    const raw = localStorage.getItem(FONT_PREFERENCE_KEY);
-    if (raw === 'auto' || raw === 'system' || raw === 'webfont') return raw;
-  } catch {}
-  return DEFAULT_FONT_PREFERENCE;
+export function getAvailableSystemFonts(role: FontRole): string[] {
+  return SYSTEM_FONT_CANDIDATES[role].filter(isFontFamilyAvailable);
 }
 
-export async function applyFontPreference(
-  preference: FontPreference = loadFontPreference(),
-): Promise<void> {
+export async function loadWebFontRole(role: FontRole): Promise<void> {
+  if (loadedRoles.has(role)) return;
+  const loader = FONT_LOADERS[role];
+  if (!loader) return;
+  await loader();
+  loadedRoles.add(role);
+}
+
+export async function ensureAllWebFonts(): Promise<void> {
+  await Promise.all(WEB_FONT_ROLES.map((role) => loadWebFontRole(role)));
+}
+
+export async function applySystemFirstFonts(): Promise<void> {
   if (typeof document === 'undefined') return;
   const token = ++applyToken;
-
-  if (preference === 'system') {
-    for (const role of FONT_ROLES) setRoleAttribute(role, false);
-    return;
-  }
-
-  const needed =
-    preference === 'webfont'
-      ? FONT_ROLES
-      : FONT_ROLES.filter((role) => !hasSystemSubstitute(role));
+  const missing = WEB_FONT_ROLES.filter((role) => getAvailableSystemFonts(role).length === 0);
 
   for (const role of FONT_ROLES) {
-    if (!needed.includes(role)) setRoleAttribute(role, false);
+    setRoleAttribute(role, false);
   }
 
   await Promise.all(
-    needed.map(async (role) => {
-      if (!loadedRoles.has(role)) {
-        await FONT_LOADERS[role]();
-        loadedRoles.add(role);
-      }
+    missing.map(async (role) => {
+      await loadWebFontRole(role);
       if (token !== applyToken) return;
       setRoleAttribute(role, true);
     }),
   );
-}
-
-export function saveFontPreference(preference: FontPreference): Promise<void> {
-  try {
-    localStorage.setItem(FONT_PREFERENCE_KEY, preference);
-  } catch {}
-  return applyFontPreference(preference);
 }
