@@ -13,7 +13,6 @@ type CookieView = 'banner' | 'settings' | null;
 interface ConsentPreferences {
   necessary: boolean;
   functional: boolean;
-  analytics: boolean;
 }
 
 const STORAGE_KEY = 'cookie-consent-preferences';
@@ -52,7 +51,6 @@ export function CookieConsent() {
   const [preferences, setPreferences] = useState<ConsentPreferences>({
     necessary: true,
     functional: false,
-    analytics: false,
   });
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -78,14 +76,14 @@ export function CookieConsent() {
   );
 
   const acceptAll = useCallback(() => {
-    const prefs = { necessary: true, functional: true, analytics: true };
+    const prefs = { necessary: true, functional: true };
     setPreferences(prefs);
     saveSettings(prefs);
     setView(null);
   }, [saveSettings]);
 
   const acceptNecessary = useCallback(() => {
-    const prefs = { necessary: true, functional: false, analytics: false };
+    const prefs = { necessary: true, functional: false };
     setPreferences(prefs);
     saveSettings(prefs);
     setView(null);
@@ -323,7 +321,6 @@ export function CookieConsent() {
                     </p>
                     <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
                       <li>Umami Analytics - 网站统计</li>
-                      <li>CDN 性能监控</li>
                     </ul>
                   </div>
                 </div>
@@ -351,29 +348,6 @@ export function CookieConsent() {
                 </div>
               </div>
 
-              {/* Analytics */}
-              <div className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <Checkbox
-                    checked={preferences.analytics}
-                    onCheckedChange={(c) =>
-                      setPreferences((p) => ({ ...p, analytics: !!c }))
-                    }
-                    className="mt-1"
-                  />
-                  <div className="flex-1">
-                    <h3 className="font-semibold">分析 Cookie</h3>
-                    <p className="text-sm text-muted-foreground mt-1 mb-2">
-                      这些 Cookie 帮助我们了解访问者如何使用网站，以便改进用户体验。
-                    </p>
-                    <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-                      <li>百度统计 - 访问分析</li>
-                      <li>Google Analytics - 用户行为分析</li>
-                      <li>Microsoft Clarity - 用户体验分析</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div className="mt-8 flex flex-col gap-2 items-center">

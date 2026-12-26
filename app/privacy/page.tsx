@@ -27,7 +27,7 @@ export default function PrivacyPage() {
     <main className="container mx-auto max-w-3xl px-4 py-8">
       <h1 className="mt-4 text-3xl font-bold tracking-tight">隐私政策</h1>
       <p className="mt-2 font-mono text-sm text-muted-foreground">
-        最后更新：<time dateTime="2026-05-27">2026-05-27</time>
+        最后更新：<time dateTime="2026-12-27">2026-12-27</time>
       </p>
 
       <H2>信息收集与使用</H2>
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
       <Ol>
         <li><strong>账号信息：</strong> 你在本站注册时提供的用户名与邮箱地址（如适用）。</li>
         <li><strong>使用数据：</strong> 访问记录、页面浏览量、操作日志、生成的图片记录及提示词历史。</li>
-        <li><strong>设备信息：</strong> 浏览器类型、操作系统、IP 地址及设备标识符（通过第三方分析服务收集）。</li>
+        <li><strong>设备信息：</strong> 浏览器类型、操作系统、IP 地址及设备标识符（通过本站自托管分析服务收集）。</li>
       </Ol>
 
       <H2>Cookie 及本地存储的使用</H2>
@@ -43,18 +43,11 @@ export default function PrivacyPage() {
       <P><strong>必要（始终加载）：</strong></P>
       <Ul>
         <li>Umami Analytics（自托管）— 收集匿名访问数据，用于统计页面浏览量</li>
-        <li>Web Analytics — 匿名访问统计，无 Cookie、无指纹追踪</li>
         <li>人机验证 — 用于登录、注册、发帖等操作（如 Turnstile）</li>
       </Ul>
       <P><strong>功能（需同意）：</strong></P>
       <Ul>
         <li>Giscus — 基于 GitHub Discussions 的评论系统</li>
-      </Ul>
-      <P><strong>分析（需同意）：</strong></P>
-      <Ul>
-        <li>百度统计 — 站点访问情况分析</li>
-        <li>Google Analytics (GA4) — 用户行为分析</li>
-        <li>Microsoft Clarity — 用户体验分析</li>
       </Ul>
       <P><strong>浏览器本地存储：</strong></P>
       <Ul>
@@ -73,8 +66,6 @@ export default function PrivacyPage() {
           </a>{' '}
           约束
         </li>
-        <li>Google Analytics（美国）— 用户行为分析（需用户同意后激活）</li>
-        <li>Microsoft Clarity（美国）— 用户体验分析（需用户同意后激活）</li>
       </Ul>
       <P>
         我们使用全球融合 CDN 加速您的访问体验，包括但不限于 Cloudflare、Vercel
@@ -93,14 +84,14 @@ export default function PrivacyPage() {
       <H2>数据保留与删除</H2>
       <P>
         你的账号信息及生成内容在你注销账号前将持续保留。即使你在账号界面中删除相关记录，本站仍可能在后端保留副本用于审核、统计及合法合规目的。Cookie
-        同意偏好存储在浏览器本地，你可随时清除。统计分析数据的保留期限由各第三方服务商的政策决定。
+        同意偏好存储在浏览器本地，你可随时清除。统计分析数据保存在本站运营者控制的服务器上。
       </P>
 
       <H2>你的权利</H2>
       <P>你享有以下权利：</P>
       <Ul>
         <li><strong>知情权：</strong> 本隐私政策向您说明了我们收集哪些信息及如何使用。</li>
-        <li><strong>选择权：</strong> 您可以通过页面底部的「Cookie 与偏好设置」选择是否允许功能 Cookie 及分析 Cookie。</li>
+        <li><strong>选择权：</strong> 您可以通过页面底部的「Cookie 与偏好设置」选择是否允许功能 Cookie。</li>
         <li><strong>删除权：</strong> 您可以通过清除浏览器 localStorage 删除本地存储的数据。</li>
         <li><strong>撤回同意：</strong> 您随时可以通过页面底部的「Cookie 与偏好设置」按钮撤回 Cookie 同意（撤回不影响撤回前基于同意的处理的合法性）。</li>
       </Ul>

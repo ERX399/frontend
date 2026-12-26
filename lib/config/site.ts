@@ -56,10 +56,6 @@ export const siteConfig = {
     pageviews: {
       api: 'https://u.520pro.top',
     },
-    cfWebAnalytics: { token: '15fe148e91b34f10a15652e1a74ab26c' },
-    baidu: { id: 'a87028bb5a1ed77d98f192bc12b56142' },
-    google: { measurementId: 'G-RBZVQJCV26' },
-    clarity: { projectId: 'v94yrasi99' },
   },
   giscus: {
     repo: 'ERX399/comments-data',
