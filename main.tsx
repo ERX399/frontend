@@ -3,9 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { router } from './router';
 import { installAutoReload } from './lib/auto-refresh';
+import { clearUpdateParam } from './lib/app-update';
 import './app/globals.css';
 import './styles/hljs.css';
 
+clearUpdateParam();
 installAutoReload();
 
 document.addEventListener('contextmenu', (event) => {

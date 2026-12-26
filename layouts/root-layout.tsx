@@ -11,6 +11,7 @@ import { SeoManager } from '@/components/seo-manager';
 import { FloatingActions } from '@/components/floating-actions';
 import { CodeCopyListener } from '@/components/code-copy-listener';
 import { ScrollManager } from '@/components/scroll-manager';
+import { UpdatePrompt } from '@/components/update-prompt';
 
 export default function RootLayout() {
   const [mode, toggleMode] = useSidebarMode();
@@ -58,6 +59,7 @@ export default function RootLayout() {
       <CodeCopyListener />
       <ScrollManager />
       <CookieConsent />
+      <UpdatePrompt />
       <Toaster />
       <Analytics />
     </ThemeProvider>
