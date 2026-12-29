@@ -114,15 +114,15 @@ const REPOS: (string | Row)[] = [
 const CORE: Row[] = [
   { name: 'react', version: '19.3.0', note: 'UI 框架' },
   { name: 'react-dom', version: '19.3.0', note: '渲染层' },
-  { name: 'react-router', version: '8.4.0', note: '路由，路由级懒加载' },
-  { name: 'vite', version: '8.3.2', note: '构建工具' },
+  { name: 'react-router', version: '8.5.5', note: '路由，路由级懒加载' },
+  { name: 'vite', version: '8.4.6', note: '构建工具' },
   { name: 'typescript', version: '7.0.2', note: '类型系统' },
 ];
 
 const STYLE: Row[] = [
   { name: 'tailwindcss', version: '4.3.3', note: '原子化样式' },
   { name: '@tailwindcss/vite', version: '4.3.3', note: 'Tailwind v4 的 Vite 插件' },
-  { name: '@tailwindcss/typography', version: '0.5.20', note: '文章正文排版（prose）' },
+  { name: '@tailwindcss/typography', version: '0.5.4', note: '文章正文排版（prose）' },
   { name: 'clsx', version: '2.1.1', note: '条件类名拼接' },
   { name: 'tailwind-merge', version: '3.7.0', note: '合并冲突类名，与 clsx 组成 cn()' },
 ];
@@ -133,19 +133,24 @@ const FONTS: Row[] = [
 ];
 
 const CONTENT: Row[] = [
-  { name: 'markdown-it', version: '15.0.2', note: 'Markdown 解析，接管 fence 与 link 渲染' },
+  { name: 'markdown-it', version: '15.2.2', note: 'Markdown 解析，接管 fence 与 link 渲染' },
   { name: 'highlight.js', version: '11.12.0', note: '代码高亮，按需引入语言' },
-  { name: 'dompurify', version: '3.4.16', note: 'HTML 净化，渲染前过滤' },
+  { name: 'dompurify', version: '3.5.2', note: 'HTML 净化，渲染前过滤' },
   { name: 'mermaid', version: '11.17.2', note: '流程图与时序图渲染', lazy: true },
+  { name: 'gifenc', version: '1.0.3', note: '生成 GIF 动图' },
+  { name: 'gifuct-js', version: '2.1.2', note: '解析 GIF 动图帧' },
 ];
 
 const UI: Row[] = [
   { name: '@iconify/react', version: '6.0.2', note: '图标运行时，仅用于动态图标名回退', lazy: true },
   { name: 'sonner', version: '2.0.8', note: 'Toast 提示' },
-  { name: 'recharts', version: '3.10.1', note: '图表面板' },
+  { name: 'recharts', version: '3.11.3', note: '图表面板' },
   { name: 'qrcode', version: '1.5.4', note: '生成二维码（TOTP、赞助）', lazy: true },
   { name: 'browser-image-compression', version: '2.0.2', note: '上传图片压缩', lazy: true },
   { name: '@marsidev/react-turnstile', version: '1.6.1', note: '人机验证' },
+  { name: 'jsqr', version: '1.4.0', note: '识别二维码', lazy: true },
+  { name: 'jszip', version: '3.10.2', note: '处理 ZIP 文件', lazy: true },
+  { name: 'es-toolkit', version: '1.54.0', note: 'Mermaid 与 Recharts 共用工具库，锁定到安全版本' },
 ];
 
 export default function StackPage() {
@@ -177,7 +182,7 @@ export default function StackPage() {
               <span aria-hidden>·</span>
               <span>6 个仓库</span>
               <span aria-hidden>·</span>
-              <span>24 个依赖</span>
+              <span>24 个直接依赖</span>
             </div>
           </header>
 
